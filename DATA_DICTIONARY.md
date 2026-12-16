@@ -33,30 +33,61 @@ with different commodities is therefore represented by separate rows.
 
 ## Application results
 
-The CSV files in `results/application/` contain the values reported in the
-empirical tables. Standard classification fields have their usual meanings.
-`eval_n` is the denominator used for a component metric, while `routed_n` is
-the number of observations routed to that component. `purity` is the share of
-routed observations that belong within the component's intended scope, and
-`effective_accuracy` is the number of correct component decisions divided by
-all routed observations.
+The [empirical CSVs](results/application/) store classification metrics as
+fractions, except for the row percentages in `multiclass_confusion_percent.csv`.
+Blank cells mean the metric does not apply. The [table index](README.md#results-by-table)
+links the files to the manuscript.
 
-The long-form benchmark file records one row per commodity and method. The
-average and standard-deviation files aggregate those six commodity-specific
-rows without weighting them by the number of windows.
+- Table 3 reports the practical CNN by commodity. Table 4 compares eight neural
+  architectures using a common input transformation fitted separately to each
+  commodity's training windows. The components file has one row per commodity,
+  model and seed. `positive_ratio` and the confusion counts refer to the test set.
+  Average the six commodities equally within each seed, then take the mean and
+  sample SD across seeds 40–42. Deterministic methods have one row per commodity,
+  a blank seed and no entry in the SD file.
+- Tables S.3 and S.4 use raw Stage 1 prices for the general CNN and the same
+  three-seed aggregation. `q_min` is the price-impact cutoff (zero disables
+  filtering), and `tau` is the window-overlap cutoff. Candidate, excluded and
+  retained counts refer to commodity–event records before window labelling.
+- Tables 5–6 and S.5–S.6 use the original joint test set, raw Stage 1 prices
+  and per-window standardisation at Stage 2. In `hierarchical_metrics.csv`,
+  `eval_n` counts routed windows in scope and `routed_n` counts all routed
+  windows. Purity and effective accuracy divide the in-scope count and the
+  correct in-scope count, respectively, by the routed count. Metrics and counts
+  are averaged across seeds 40–42. The final classifier's F1 is macro F1.
+  Each confusion matrix is row-normalised before averaging. The three-class
+  evaluation merges geopolitical and supply-financial labels on both axes.
+- Tables S.7–S.10 hold out entire historical events across commodities.
+  `stage1_binary` averages commodities equally. `weather_vs_other` uses all
+  true event windows, and `three_class` uses the full joint test set.
+  `stage1_event` weights each event equally. Majority detection requires recall
+  above one half in a run. The 95% limits come from 2,000 bootstrap draws of
+  whole event groups, keeping the trained models fixed. SDs are across seeds.
+- In `sample_composition.csv` the three family columns count distinct
+  commodity–event records before downsampling. The holdout composition counts
+  historical episodes and their labelled windows.
+- Case-study predictions use seed 40. The original model codes non-event,
+  weather, geopolitical and supply-financial as 0, 1, 2 and 3. Both holdout
+  models use 2 for the merged other-event category. Prices are in original units.
 
 ## Simulation results
 
-`results/simulation/representation/` stores the sampled exact-representation
-and approximation checks. For the approximation table, `max_abs_error` and
-`mean_abs_error` summarize errors on the sampled compact domain, and
-`classification_agreement` records agreement outside the specified threshold
-margin.
+[Representation checks](results/simulation/representation/) report absolute
+errors and classification agreement over all sampled windows.
+`outside_margin_disagreement` concerns only windows outside the threshold margin.
 
-`results/simulation/theorem9_oracle/T40_R500_D9/theorem9_results_raw.csv`
-contains one row per scenario, replication and training-sample size. Comparator
-columns report the fixed slope, realised-volatility and autoregressive rules.
-The oracle column gives the lowest test error among those three rules, the
-selector columns describe the rule chosen on the training sample, and the
-learned-model columns report the fitted joint classifier. The corresponding
-summary file records the means and standard deviations used in the paper.
+The [simulation CSVs](results/simulation/theorem9_oracle/T40_R500_D9/) store
+errors and AUCs as fractions. Each raw row identifies a scenario, replication
+and training size. The summary reports means and sample SDs over 500 paired
+replications. Divide the AUC SD by the square root of 500 for its Monte Carlo
+standard error.
+
+- Table 1 uses the test AUC columns for `oracle_comparator`, `common_head`
+  (joint affine), `practical_cnn` and `general_cnn`. The oracle selects the
+  fixed comparator with the smallest test error, not the largest AUC. The
+  frequency file counts that choice once per replication across training sizes.
+- Figure 3 uses test errors for the two CNNs, the joint affine classifier and
+  the `*_exact` statistical rules. The older `selector_*` fields describe
+  selection by fitting error and are separate from the oracle.
+- `theorem9_ar_phi_sensitivity.csv` is a first-release diagnostic and does
+  not enter the revised simulation tables.

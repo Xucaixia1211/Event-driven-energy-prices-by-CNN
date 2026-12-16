@@ -1,38 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repository_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$repository_dir"
+cd "$(dirname "${BASH_SOURCE[0]}")"
+export PYTHONPATH="$PWD/code${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=4
 
-run_notebook() {
-  local source_notebook="$1"
-  jupyter nbconvert \
-    --to notebook \
-    --execute "$source_notebook" \
-    --stdout \
-    --ExecutePreprocessor.timeout=-1 \
-    > /dev/null
-}
-
-mode="${1:-}"
-case "$mode" in
-  empirical)
-    run_notebook code/application/empirical_analysis.ipynb
-    ;;
-  simulation)
-    THEOREM9_N_REPEATS=500 run_notebook \
-      code/simulation/theory_validation_simulation.ipynb
-    ;;
-  simulation-smoke)
-    THEOREM9_N_REPEATS=5 run_notebook \
-      code/simulation/theory_validation_simulation.ipynb
-    ;;
+case "${1:-}" in
+  empirical)        python3 -B -m application.paper_analysis ;;
+  empirical-smoke)  python3 -B -m application.paper_analysis --smoke ;;
+  simulation)       python3 -B -m simulation.paper_rules --repeats 500 ;;
+  simulation-smoke) python3 -B -m simulation.paper_rules --repeats 1 --scenario mixed --n 200 ;;
   all)
-    "$0" empirical
-    "$0" simulation
+    python3 -B -m application.paper_analysis
+    python3 -B -m simulation.paper_rules --repeats 500
     ;;
   *)
-    echo "Usage: $0 {empirical|simulation|simulation-smoke|all}" >&2
+    echo "Usage: $0 {empirical|empirical-smoke|simulation|simulation-smoke|all}" >&2
     exit 2
     ;;
 esac

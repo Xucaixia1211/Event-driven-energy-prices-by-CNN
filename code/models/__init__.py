@@ -1,6 +1,7 @@
 """Shared model components for the simulations and empirical analysis."""
 
 from .hierarchical_classifiers import HierarchicalCNNConfig, build_hierarchical_cnn
+from .shared_head import build_paper_cnn
 from .general_cnn import (
     AffineHead,
     ConvBlockConfig,
@@ -28,5 +29,6 @@ __all__ = [
     "ar_uniform_error_bound",
     "build_classical_statistic_cnn",
     "build_hierarchical_cnn",
+    "build_paper_cnn",
     "rv_uniform_error_bound",
 ]

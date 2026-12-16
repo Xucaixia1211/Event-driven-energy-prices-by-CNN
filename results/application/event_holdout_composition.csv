@@ -1,0 +1,7 @@
+stage,split,events,event_windows,weather_events,weather_windows,other_events,other_windows
+stage1,train,19,6961,7,736,12,6225
+stage1,validation,5,1581,2,166,3,1415
+stage1,test,7,2110,2,446,5,1664
+stage2,train,19,5800,7,690,12,5110
+stage2,validation,5,2742,2,212,3,2530
+stage2,test,7,2110,2,446,5,1664

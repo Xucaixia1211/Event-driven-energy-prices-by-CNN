@@ -1,0 +1,8 @@
+group,event,window_recall,majority_detection
+A,1997_asian_financial_crisis_demand_collapse,0.06060606060606,0
+B,2020_saudi_russia_oil_price_war,0.99196787148594,1
+B,covid_2020,0.92094017094017,1
+C,2005_winter_heating_panic_on_damaged_gulf_gas_supply,1,1
+C,gulf_hurricanes_2005,0.951197053407,1
+D,2023_refinery_outages_and_tight_u_s_fuel_supplies,0.9704641350211,1
+D,israel_redsea_2023,0.75593775593776,1

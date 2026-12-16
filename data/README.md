@@ -28,7 +28,7 @@ SHA-256 for the frozen file:
 SHA-256 for the frozen event table:
 
 ```text
-ee44cedf7b39b6ce5291fc9f30debb2a88bd2d691192adf1d62556f81d4fc9f0  events.xlsx
+13eba1f7a00e7e8307caad65267d2480622257ddbf18105467dc4f58ecfe3ab9  events.xlsx
 ```
 
 The event table is supplied to reproduce this study. Copyright in linked news, institutional descriptions and third-party materials remains with the original providers.
